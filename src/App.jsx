@@ -1,27 +1,38 @@
+import { useState } from 'react';
 import './App.css';
+import Navbar from './components/Navbar';
+import Metaballs from './components/Metaballs';
+import IslandBackground from './components/IslandBackground';
+import Landing from './pages/Landing';
+import Shopping from './pages/Shopping';
+import Mission from './pages/Mission';
+import { useSound } from './hooks/useSound';
 
 function App() {
+  const [page, setPage] = useState('landing');
+  const { playClick } = useSound();
+
+  const renderPage = () => {
+    switch (page) {
+      case 'landing':
+        return <Landing setPage={setPage} playClick={playClick} />;
+      case 'shopping':
+        return <Shopping />;
+      case 'mission':
+        return <Mission />;
+      default:
+        return <Landing setPage={setPage} playClick={playClick} />;
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
+    <div className="app">
+      <IslandBackground />
+      <Metaballs />
+      <Navbar activePage={page} setPage={setPage} />
+      <main className="main-content">
+        {renderPage()}
+      </main>
     </div>
   );
 }
